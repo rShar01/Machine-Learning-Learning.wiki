@@ -1,4 +1,4 @@
 Table of Contents
 
-1. Reinforcement Learning: An introduction -- Sutton and Barto (MIT press, 2018)
+1. [Reinforcement Learning: An introduction -- Sutton and Barto (MIT press, 2018)](Reinforcement-Learning/TableOfContents.md)
 
