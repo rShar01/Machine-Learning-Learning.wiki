@@ -5,7 +5,7 @@ For simplicity, we start the section on bandits with a non-associative problem (
 Let $A_t$ denote the action taken at time $t$ and $R_t$ be the reward from that action. The value of any action $a$ is the expected reward from choosing a: $\mathbb{E}[R_t | A_t = a]$ which we denote at $q*$. Since the bandit does not know what $q*$ actually is, it can only hope to estimate the the value of $a$, we call this estimate $Q(a)$. 
 
 One way of estimating the value of an action is through average reward. By the law of large numbers, we can assume that $Q_t(a)$ converges to $q*(a)$ as the number of samples reaches $\infty$. More percisely:
-$$Q_t(a) = \frac{\sum^{t-1}_{i=1} R_i \cdot I(A_i = a)}{\sum^{t-1}_{i=1}I(A_i = a)}$$ Where $I(X=x)$ is the indicator function, returning 1 when the label matches (X=x) and 0 otherwise. If we have not yet chosen action $a$, we set $Q_t(a)$ to some default value.
+$$Q_t(a) = \frac{\sum\_{i=1}^{t-1} R_i \cdot I(A_i = a)}{\sum\_{i=1}^{t-1}I(A_i = a)}$$ Where $I(X=x)$ is the indicator function, returning 1 when the label matches (X=x) and 0 otherwise. If we have not yet chosen action $a$, we set $Q_t(a)$ to some default value.
 
 Therefore, the simplist rule a bandit may use is to greedily select the best action: $A_t = \text{argmax}_a Q_t(a)$.
 
