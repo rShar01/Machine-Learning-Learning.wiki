@@ -5,7 +5,7 @@ For simplicity, we start the section on bandits with a non-associative problem (
 Let $A_t$ denote the action taken at time $t$ and $R_t$ be the reward from that action. The value of any action $a$ is the expected reward from choosing a: $\mathbb{E}[R_t | A_t = a]$ which we denote at $q*$. Since the bandit does not know what $q*$ actually is, it can only hope to estimate the the value of $a$, we call this estimate $Q(a)$. 
 
 One way of estimating the value of an action is through average reward. By the law of large numbers, we can assume that $Q_t(a)$ converges to $q*(a)$ as the number of samples reaches $\infty$. More percisely:
-$$Q_t(a) = \frac{\sum_{i=1}^{t-1} R_i \cdot I(A_i = a)}{\sum_{i=1}^{t-1}I(A_i = a)}$$ Where $I(X=x)$ is the indicator function, returning 1 when the label matches (X=x) and 0 otherwise. If we have not yet chosen action $a$, we set $Q_t(a)$ to some default value.
+$$Q_t(a) = \frac{\sum^{t-1}_{i=1} R_i \cdot I(A_i = a)}{\sum^{t-1}_{i=1}I(A_i = a)}$$ Where $I(X=x)$ is the indicator function, returning 1 when the label matches (X=x) and 0 otherwise. If we have not yet chosen action $a$, we set $Q_t(a)$ to some default value.
 
 Therefore, the simplist rule a bandit may use is to greedily select the best action: $A_t = \text{argmax}_a Q_t(a)$.
 
@@ -14,7 +14,7 @@ Therefore, the simplist rule a bandit may use is to greedily select the best act
 The problem with the above bandit is that it may never find an optimal policy. Suppose we have a non-associate problem with each reward following a normal distribution. Say there exists some optimal choice $c$, and that our bandit was exteremely unlucky with our initial sampling - getting very low rewards for $c$ and large rewards for some other choice $p$. In this scenario, the bandit would be making poor greedy selections. Our naive rule would continue to sample from a worse distribution, being unable to recover from it's bad initial sampling as all rewards are weighed the same. 
 
 
-To fix this problem we introduce the $\epsilon-$greedy rule. Rather than *always* choosing the best option, we will sometimes choose a random action with probability $\epsilon$. With this rule, every action will have the chance to be sampled evetually, an infinite number of times as $n\rightarrow\infty$ ensuring that all $Q(a)$ will converge to their $q*(a)$.
+To fix this problem we introduce the $\epsilon$-greedy rule. Rather than *always* choosing the best option, we will sometimes choose a random action with probability $\epsilon$. With this rule, every action will have the chance to be sampled evetually, an infinite number of times as $n\rightarrow\infty$ ensuring that all $Q(a)$ will converge to their $q*(a)$.
 
 Asymptotically, this will find the best rule with certainty. In practice, it is much harder to guarentee.
 
